@@ -60,10 +60,14 @@ jobs:
           }
           gradle.beforeSettings { settings ->
               prependMirror(settings.pluginManagement.repositories)
+              settings.pluginManagement.repositories.google()
+              settings.pluginManagement.repositories.gradlePluginPortal()
               rewriteOnly(settings.dependencyResolutionManagement.repositories)
           }
           gradle.allprojects { proj ->
               prependMirror(proj.buildscript.repositories)
+              proj.buildscript.repositories.google()
+              proj.buildscript.repositories.gradlePluginPortal()
               rewriteOnly(proj.repositories)
           }
           EOF
